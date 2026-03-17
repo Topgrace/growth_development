@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useQuiz } from "@/hooks/useQuiz";
+import { LandingPage } from "@/components/LandingPage";
 import { StartScreen } from "@/components/StartScreen";
 import { Header } from "@/components/Header";
 import { QuizCard } from "@/components/QuizCard";
@@ -9,12 +10,12 @@ import { ResultScreen } from "@/components/ResultScreen";
 import { ReviewScreen } from "@/components/ReviewScreen";
 
 export function QuizApp() {
-  const [darkMode, setDarkMode] = useState(() => {
-    if (typeof window !== "undefined") {
-      return localStorage.getItem("darkMode") === "true";
-    }
-    return false;
-  });
+  const [darkMode, setDarkMode] = useState(false);
+
+  useEffect(() => {
+    const stored = localStorage.getItem("darkMode") === "true";
+    setDarkMode(stored);
+  }, []);
 
   useEffect(() => {
     document.documentElement.classList.toggle("dark", darkMode);
@@ -27,12 +28,22 @@ export function QuizApp() {
 
   return (
     <div className="min-h-screen bg-background text-foreground">
+      {quiz.mode === "landing" && (
+        <LandingPage
+          onSelectChapter={quiz.selectChapter}
+          darkMode={darkMode}
+          onToggleDark={toggleDark}
+        />
+      )}
+
       {quiz.mode === "start" && (
         <StartScreen
+          chapterTitle={quiz.currentChapter?.title ?? ""}
           totalQuestions={quiz.totalQuestions}
           hasWrongAnswers={quiz.wrongAnswers.length > 0}
           onStart={quiz.startQuiz}
           onReview={quiz.goToReview}
+          onGoBack={quiz.goToLanding}
           darkMode={darkMode}
           onToggleDark={toggleDark}
         />
@@ -52,7 +63,7 @@ export function QuizApp() {
             currentIndex={quiz.currentIndex}
             totalQuestions={quiz.totalQuestions}
             isAnswered={quiz.isAnswered}
-            currentAnswer={quiz.answers[quiz.currentIndex]}
+            currentAnswer={quiz.currentAnswer}
             onSubmitAnswer={quiz.submitAnswer}
             onNext={quiz.nextQuestion}
             onPrev={quiz.prevQuestion}
@@ -67,12 +78,18 @@ export function QuizApp() {
           answers={quiz.answers}
           onRestart={() => quiz.startQuiz()}
           onRetryWrong={() => quiz.startQuiz({ reviewOnly: true })}
-          onGoHome={quiz.goToStart}
+          onGoHome={quiz.goToLanding}
           onReview={quiz.goToReview}
         />
       )}
 
-      {quiz.mode === "review" && <ReviewScreen onGoBack={quiz.goToStart} />}
+      {quiz.mode === "review" && quiz.currentChapter && (
+        <ReviewScreen
+          items={quiz.currentChapter.data}
+          chapterTitle={quiz.currentChapter.title}
+          onGoBack={quiz.goToStart}
+        />
+      )}
     </div>
   );
 }

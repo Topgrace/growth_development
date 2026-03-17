@@ -1,6 +1,6 @@
 import { useState, useCallback, useMemo } from "react";
-import type { QuizItem, QuizMode, QuizAnswer } from "@/types/quiz";
-import { quizData } from "@/data/quizData";
+import type { QuizItem, QuizMode, QuizAnswer, ChapterInfo } from "@/types/quiz";
+import { chapters } from "@/data/quizData";
 
 function shuffleArray<T>(array: T[]): T[] {
   const shuffled = [...array];
@@ -12,16 +12,25 @@ function shuffleArray<T>(array: T[]): T[] {
 }
 
 export function useQuiz() {
-  const [mode, setMode] = useState<QuizMode>("start");
-  const [questions, setQuestions] = useState<QuizItem[]>(quizData);
+  const [mode, setMode] = useState<QuizMode>("landing");
+  const [currentChapter, setCurrentChapter] = useState<ChapterInfo | null>(null);
+  const [questions, setQuestions] = useState<QuizItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<QuizAnswer[]>([]);
-  const [isAnswered, setIsAnswered] = useState(false);
+  // key: question index, value: answer
+  const [answerMap, setAnswerMap] = useState<Record<number, QuizAnswer>>({});
   const [shuffleEnabled, setShuffle] = useState(false);
 
   const currentQuestion = questions[currentIndex] ?? null;
   const totalQuestions = questions.length;
   const progress = totalQuestions > 0 ? ((currentIndex + 1) / totalQuestions) * 100 : 0;
+
+  const currentAnswer = answerMap[currentIndex];
+  const isAnswered = !!currentAnswer;
+
+  const answers = useMemo(
+    () => Object.values(answerMap),
+    [answerMap]
+  );
 
   const score = useMemo(
     () => answers.filter((a) => a.isCorrect).length,
@@ -33,18 +42,30 @@ export function useQuiz() {
     [answers]
   );
 
+  const selectChapter = useCallback((chapterId: string) => {
+    const chapter = chapters.find((c) => c.id === chapterId);
+    if (!chapter) return;
+    setCurrentChapter(chapter);
+    setQuestions(chapter.data);
+    setCurrentIndex(0);
+    setAnswerMap({});
+    setMode("start");
+  }, []);
+
   const startQuiz = useCallback(
     (options?: { shuffle?: boolean; reviewOnly?: boolean }) => {
+      if (!currentChapter) return;
+
       const shuffle = options?.shuffle ?? shuffleEnabled;
       const reviewOnly = options?.reviewOnly ?? false;
 
       let items: QuizItem[];
       if (reviewOnly && wrongAnswers.length > 0) {
         items = wrongAnswers.map(
-          (wa) => quizData.find((q) => q.id === wa.questionId)!
+          (wa) => currentChapter.data.find((q) => q.id === wa.questionId)!
         );
       } else {
-        items = [...quizData];
+        items = [...currentChapter.data];
       }
 
       if (shuffle) {
@@ -53,12 +74,11 @@ export function useQuiz() {
 
       setQuestions(items);
       setCurrentIndex(0);
-      setAnswers([]);
-      setIsAnswered(false);
+      setAnswerMap({});
       setMode("quiz");
       setShuffle(shuffle);
     },
-    [shuffleEnabled, wrongAnswers]
+    [currentChapter, shuffleEnabled, wrongAnswers]
   );
 
   const submitAnswer = useCallback(
@@ -69,23 +89,21 @@ export function useQuiz() {
         userAnswer.trim().replace(/\s+/g, "") ===
         currentQuestion.answer.trim().replace(/\s+/g, "");
 
-      setAnswers((prev) => [
+      setAnswerMap((prev) => ({
         ...prev,
-        {
+        [currentIndex]: {
           questionId: currentQuestion.id,
           userAnswer,
           isCorrect,
         },
-      ]);
-      setIsAnswered(true);
+      }));
     },
-    [currentQuestion, isAnswered]
+    [currentQuestion, isAnswered, currentIndex]
   );
 
   const nextQuestion = useCallback(() => {
     if (currentIndex < totalQuestions - 1) {
       setCurrentIndex((prev) => prev + 1);
-      setIsAnswered(false);
     } else {
       setMode("result");
     }
@@ -94,16 +112,21 @@ export function useQuiz() {
   const prevQuestion = useCallback(() => {
     if (currentIndex > 0) {
       setCurrentIndex((prev) => prev - 1);
-      const prevAnswer = answers[currentIndex - 1];
-      setIsAnswered(!!prevAnswer);
     }
-  }, [currentIndex, answers]);
+  }, [currentIndex]);
 
   const goToStart = useCallback(() => {
     setMode("start");
     setCurrentIndex(0);
-    setAnswers([]);
-    setIsAnswered(false);
+    setAnswerMap({});
+  }, []);
+
+  const goToLanding = useCallback(() => {
+    setMode("landing");
+    setCurrentChapter(null);
+    setQuestions([]);
+    setCurrentIndex(0);
+    setAnswerMap({});
   }, []);
 
   const goToReview = useCallback(() => {
@@ -112,20 +135,24 @@ export function useQuiz() {
 
   return {
     mode,
+    currentChapter,
     currentQuestion,
     currentIndex,
     totalQuestions,
     progress,
     answers,
+    currentAnswer,
     score,
     wrongAnswers,
     isAnswered,
     shuffleEnabled,
+    selectChapter,
     startQuiz,
     submitAnswer,
     nextQuestion,
     prevQuestion,
     goToStart,
+    goToLanding,
     goToReview,
   };
 }

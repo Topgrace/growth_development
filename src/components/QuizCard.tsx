@@ -12,6 +12,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import type { QuizItem, QuizAnswer } from "@/types/quiz";
 import { MultipleChoice } from "./MultipleChoice";
 import { ShortAnswer } from "./ShortAnswer";
+import { TrueFalse } from "./TrueFalse";
 
 interface QuizCardProps {
   question: QuizItem;
@@ -22,6 +23,17 @@ interface QuizCardProps {
   onSubmitAnswer: (answer: string) => void;
   onNext: () => void;
   onPrev: () => void;
+}
+
+function getTypeBadge(type: QuizItem["type"]) {
+  switch (type) {
+    case "선다형":
+      return "객관식";
+    case "단답형":
+      return "주관식";
+    case "진위형":
+      return "OX";
+  }
 }
 
 export function QuizCard({
@@ -41,9 +53,7 @@ export function QuizCard({
       <Card>
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between mb-2">
-            <Badge variant="secondary">
-              {question.type === "선다형" ? "객관식" : "주관식"}
-            </Badge>
+            <Badge variant="secondary">{getTypeBadge(question.type)}</Badge>
             <span className="text-xs text-muted-foreground">
               Q{question.id}
             </span>
@@ -68,6 +78,13 @@ export function QuizCard({
               selectedAnswer={currentAnswer?.userAnswer ?? null}
               onSelect={onSubmitAnswer}
             />
+          ) : question.type === "진위형" ? (
+            <TrueFalse
+              answer={question.answer}
+              isAnswered={isAnswered}
+              selectedAnswer={currentAnswer?.userAnswer ?? null}
+              onSelect={onSubmitAnswer}
+            />
           ) : (
             <ShortAnswer
               answer={question.answer}
@@ -77,7 +94,7 @@ export function QuizCard({
             />
           )}
 
-          {isAnswered && question.type === "선다형" && (
+          {isAnswered && (question.type === "선다형" || question.type === "진위형") && (
             <div
               className={`flex items-center gap-2 p-3 rounded-lg text-sm ${
                 currentAnswer?.isCorrect

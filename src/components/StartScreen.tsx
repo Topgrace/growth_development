@@ -8,22 +8,26 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { BookOpen, Shuffle, RotateCcw, List } from "lucide-react";
+import { BookOpen, Shuffle, RotateCcw, List, ArrowLeft } from "lucide-react";
 
 interface StartScreenProps {
+  chapterTitle: string;
   totalQuestions: number;
   hasWrongAnswers: boolean;
   onStart: (options?: { shuffle?: boolean; reviewOnly?: boolean }) => void;
   onReview: () => void;
+  onGoBack: () => void;
   darkMode: boolean;
   onToggleDark: () => void;
 }
 
 export function StartScreen({
+  chapterTitle,
   totalQuestions,
   hasWrongAnswers,
   onStart,
   onReview,
+  onGoBack,
   darkMode,
   onToggleDark,
 }: StartScreenProps) {
@@ -31,15 +35,20 @@ export function StartScreen({
     <div className="min-h-screen flex items-center justify-center p-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
+          <div className="flex justify-start mb-2">
+            <Button variant="ghost" size="icon" onClick={onGoBack}>
+              <ArrowLeft className="h-5 w-5" />
+            </Button>
+          </div>
           <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
             <BookOpen className="h-8 w-8 text-primary" />
           </div>
           <CardTitle className="text-2xl">성장발달</CardTitle>
           <CardDescription className="text-base">
-            1단원 퀴즈 학습
+            {chapterTitle} 퀴즈 학습
           </CardDescription>
           <p className="text-sm text-muted-foreground mt-2">
-            총 {totalQuestions}문항 (선다형 + 단답형)
+            총 {totalQuestions}문항
           </p>
         </CardHeader>
         <CardContent className="space-y-3">
