@@ -269,7 +269,7 @@ export const chapter3Data: QuizItem[] = [
     question:
       "다음 OOO에 들어갈 용어는 무엇인가? 순서대로 적으세요.",
     description:
-      "프로이트 이론은 인간의 의식수준을 지형학적 모형과 성격구조를 구조적 모형으로 제시하고 있다. 지형학적 모형은 우리의 심리를 나타내는 것으로 OOO, OOO, OO으로 구분된다. 마음을 나타내는 구조적인 모형은 OOO, OO, OOO로 구분된다.",
+      "프로이드 이론은 인간의 의식수준을 지형학적 모형과 성격구조를 구조적 모형으로 제시하고 있다. 지형학적 모형은 우리의 심리를 나타내는 것으로 OOO, OOO, OO으로 구분된다. 마음을 나타내는 구조적인 모형은 OOO, OO, OOO로 구분된다.",
     choices: null,
     answer: "무의식, 전의식, 의식, 본능, 자아, 초자아",
   },
@@ -458,6 +458,158 @@ export const chapter3Data: QuizItem[] = [
   },
 ];
 
+export const chapter4Data: QuizItem[] = [
+  {
+    id: 1,
+    type: "단답형",
+    question:
+      "프로이드의 이론을 토대로 보편적인 심리사회적 발달 이론을 발전시킨 인물은?",
+    description: null,
+    choices: null,
+    answer: "Erikson",
+  },
+  {
+    id: 2,
+    type: "진위형",
+    question: "다음은 에릭슨의 발달에 대한 설명이다. OX로 표기하세요.",
+    description:
+      "에릭슨은 발달은 생의 전 과정에 걸쳐 이루어지며 인간이 사회 속에서 타인과 사회적 관계를 맺어 간다는데 초점을 맞추어 발달단계를 제시하였다.",
+    choices: null,
+    answer: "O",
+  },
+  {
+    id: 3,
+    type: "진위형",
+    question: "다음은 에릭슨의 발달에 대한 설명이다. OX로 표기하세요.",
+    description:
+      "각 발달단계에는 두 가지 힘인 긍정적인 측면과 부정적인 측면이 연속선상의 양극에 존재한다.",
+    choices: null,
+    answer: "O",
+  },
+  {
+    id: 4,
+    type: "진위형",
+    question: "다음은 에릭슨의 발달에 대한 설명이다. OX로 표기하세요.",
+    description:
+      "개인은 반대되는 두 가지 힘 사이에서 갈등을 해결하려고 하면서 위기를 경험한다.",
+    choices: null,
+    answer: "O",
+  },
+  {
+    id: 5,
+    type: "진위형",
+    question: "다음은 에릭슨의 발달에 대한 설명이다. OX로 표기하세요.",
+    description:
+      "각 발달단계마다의 성공적인 반드시 긍정적인 측면만을 의미하는 것은 아니고, 긍정적인 측면과 부정적인 측면이 충분히 균형을 이루어야 하며, 이를 위해서 각 발달단계마다 발달과업을 성취해야 한다.",
+    choices: null,
+    answer: "O",
+  },
+  {
+    id: 6,
+    type: "단답형",
+    question:
+      "에릭슨의 심리사회적 발달단계에 대한 설명이다. 무엇에 대한 설명인가?",
+    description:
+      "가. 프로이드의 발달단계의 구강기에 해당된다.\n나. 인간 발달 과제의 첫 구성요소는 기본적 신뢰이다.\n다. 이 시기에 형성되는 신뢰감은 일생에 거쳐 사회적 대인관계의 영향을 미칠 수 있으므로 초기 과업을 잘 완수할 수 있도록 영아의 욕구를 민감하게 잘 파악하고 적절히 반응해주는 것이 중요하다.",
+    choices: null,
+    answer: "신뢰감 대 불신감",
+  },
+  {
+    id: 7,
+    type: "단답형",
+    question:
+      "에릭슨의 심리사회적 발달단계에 대한 설명이다. 무엇에 대한 설명인가?",
+    description:
+      "가. 프로이드의 발달단계 중 남근기에 해당된다.\n나. 활동 수준이 높으며 에너지가 넘치고 주변 환경에 대한 호기심과 상상 및 언어발달이 급격하게 이루어지므로 끊임없이 질문을 한다.",
+    choices: null,
+    answer: "솔선감 대 죄책감",
+  },
+  {
+    id: 8,
+    type: "단답형",
+    question:
+      "에릭슨의 심리사회적 발달단계에 대한 설명이다. 무엇에 대한 설명인가?",
+    description:
+      "가. 프로이드의 발달단계 중 생식기에 해당된다.\n나. 빠른 성적 성숙과 급격한 신체변화가 일어나고, 진학 문제, 전공 선택 문제, 이성 문제 등 자신과 자신의 미래에 대한 끊임없는 의문과 탐색을 통해 자아정체성을 확립하는 결정적인 시기이다.",
+    choices: null,
+    answer: "정체감 대 역할 혼란",
+  },
+  {
+    id: 9,
+    type: "단답형",
+    question: "다음 OOOO에 들어갈 용어는 무엇인가?",
+    description:
+      "OOOO는 겉으로 드러나는 인간의 행동을 강조하는 관점이며, 행동은 환경의 영향을 받아 일어나게 되는데 이것을 학습이라고 여긴다.",
+    choices: null,
+    answer: "행동주의",
+  },
+  {
+    id: 10,
+    type: "단답형",
+    question: "다음은 누구에 대한 설명인가?",
+    description:
+      "러시아의 심리학자인                는 개의 소화기계 실험 중 음식물을 주지 않았는데도 침을 흘리는 반응을 관찰하고 개가 침을 흘리는 반응은 음식 자체가 아니라 음식을 주는 사람이 자극을 주었을 가능성을 가정하고 실험을 고안하였다.",
+    choices: null,
+    answer: "Pavlov",
+  },
+  {
+    id: 11,
+    type: "단답형",
+    question: "파블로프의 이론에 대한 내용이다. 무엇에 대한 설명인가?",
+    description:
+      "OOO OOOO이란 중성자극과 무조건 자극이 반복적으로 연합되면서 그 반응을 유발하게 하는 과정이다.",
+    choices: null,
+    answer: "고전적 조건형성",
+  },
+  {
+    id: 12,
+    type: "단답형",
+    question: "파블로프의 이론에 대한 내용이다. 무엇에 대한 설명인가?",
+    description:
+      "중성 자극이 무조건 자극과 결합하여 조건 자극이 되고 무조건 반응이 그 조건 자극에 반응하여 조건 반응이 되는 일련의 과정",
+    choices: null,
+    answer: "조건화",
+  },
+  {
+    id: 13,
+    type: "단답형",
+    question: "파블로프의 이론에 대한 내용이다. 무엇에 대한 설명인가?",
+    description:
+      "조건 자극이 무조건 자극 없이 반복될 때 조건 반응이 약해지는 현상",
+    choices: null,
+    answer: "소거",
+  },
+  {
+    id: 14,
+    type: "단답형",
+    question: "파블로프의 이론에 대한 내용이다. 무엇에 대한 설명인가?",
+    description:
+      "조건 자극과 유사한 다른 자극에 대해서도 조건 반응이 나타나는 현상",
+    choices: null,
+    answer: "자극 일반화",
+  },
+  {
+    id: 15,
+    type: "단답형",
+    question:
+      "다음은 파블로프의 조건반사 실험에 대한 설명이다. 무엇에 대한 설명인가?",
+    description:
+      "처음에는 특정 반응을 유발하지 않는 자극을 말한다. 예를 들어 종소리는 처음에 개에게 아무런 반응을 일으키지 않는다.",
+    choices: null,
+    answer: "중성 자극",
+  },
+  {
+    id: 16,
+    type: "단답형",
+    question:
+      "다음은 파블로프의 조건반사 실험에 대한 설명이다. 무엇에 대한 설명인가?",
+    description:
+      "조건 자극이 조건 반응을 일으키는 것으로, 종소리에 대한 개의 침 흘리기가 조건 반응이다.",
+    choices: null,
+    answer: "조건 반응",
+  },
+];
+
 export const chapters: ChapterInfo[] = [
   {
     id: "chapter1",
@@ -476,5 +628,11 @@ export const chapters: ChapterInfo[] = [
     title: "3단원",
     subtitle: "프로이드의 정신분석이론",
     data: chapter3Data,
+  },
+  {
+    id: "chapter4",
+    title: "4단원",
+    subtitle: "에릭슨과 행동주의 이론",
+    data: chapter4Data,
   },
 ];
